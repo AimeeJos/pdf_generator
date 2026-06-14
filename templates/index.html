@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDF Download Example</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 2rem; }
+      #page { max-width: 800px; margin: 0 auto; padding: 1rem; border: 1px solid #ddd; }
+      .btn { display: inline-block; margin-top: 1rem; padding: 0.6rem 1rem; background:#007bff; color:#fff; border-radius:4px; text-decoration:none }
+    </style>
+  </head>
+  <body>
+    <div id="page">
+      <h1>FastAPI PDF Download</h1>
+      <p>This page will be converted to PDF and downloaded when you click the button below.</p>
+
+      <h2>Sample Content</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
+
+      <a href="#" id="downloadBtn" class="btn">Download PDF</a>
+    </div>
+
+    <!-- html2pdf.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script>
+      document.getElementById('downloadBtn').addEventListener('click', function (e) {
+        e.preventDefault();
+        const element = document.getElementById('page');
+        const opt = {
+          margin:       0.4,
+          filename:     'page.pdf',
+          image:        { type: 'jpeg', quality: 0.98 },
+          html2canvas:  { scale: 2 },
+          jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+      });
+    </script>
+  </body>
+</html>
